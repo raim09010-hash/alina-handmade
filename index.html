@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALINA HANDMADE — Қолөнер бұйымдары дүкені</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans (with Cyrillic support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        beige: '#F2ECE1',
+                        sand: '#E4D8C5',
+                        terracotta: '#A67B5B',
+                        brown: {
+                            light: '#8C6239',
+                            DEFAULT: '#5C4033',
+                            dark: '#3D2920'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #3D2920;
+            font-family: 'Montserrat', sans-serif;
+        }
+        h1, h2, h3, .font-serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8B6A0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A67B5B;
+        }
+        /* Subtle animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px -10px rgba(92, 64, 51, 0.14);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sand/70 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-brown text-cream flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors">
+                        <i class="fa-solid fa-sparkles text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif-title text-2xl sm:text-3xl font-bold tracking-wider text-brown-dark block leading-none">ALINA HANDMADE</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-terracotta font-medium block mt-0.5">Қолөнер шеберханасы</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-brown-dark hover:text-terracotta transition-colors">Басты бет</a>
+                    <a href="#catalog" class="text-sm font-medium text-brown-dark hover:text-terracotta transition-colors">Каталог</a>
+                    <a href="#constructor" class="text-sm font-medium text-brown-dark hover:text-terracotta transition-colors">Жеке тапсырыс</a>
+                    <a href="#about" class="text-sm font-medium text-brown-dark hover:text-terracotta transition-colors">Біз туралы</a>
+                    <a href="#contact" class="text-sm font-medium text-brown-dark hover:text-terracotta transition-colors">Байланыс</a>
+                </nav>
+
+                <!-- Cart & Mobile Menu Buttons -->
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <button onclick="toggleCart()" aria-label="Себетті ашу" class="relative p-2.5 rounded-full bg-beige hover:bg-sand text-brown-dark transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span class="hidden sm:inline text-xs font-semibold">Себет</span>
+                        <span id="cart-badge" class="bg-brown text-cream text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" aria-label="Мәзірді ашу" class="lg:hidden p-2.5 rounded-xl bg-beige text-brown-dark hover:bg-sand transition">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-b border-sand px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brown-dark hover:bg-beige">Басты бет</a>
+            <a href="#catalog" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brown-dark hover:bg-beige">Каталог</a>
+            <a href="#constructor" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brown-dark hover:bg-beige">Жеке тапсырыс</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brown-dark hover:bg-beige">Біз туралы</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brown-dark hover:bg-beige">Байланыс</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden py-12 sm:py-20 lg:py-24 bg-gradient-to-b from-beige/80 to-cream">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-sand/40 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Text Column -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left animate-fade-in">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/80 border border-sand text-terracotta text-xs font-semibold tracking-wider uppercase shadow-sm">
+                        <i class="fa-solid fa-heart text-[10px]"></i>
+                        <span>100% Қолдан жасалған бірегей туындылар</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-brown-dark leading-[1.12]">
+                        Әр бұйымда — <span class="italic text-terracotta font-semibold">ерекше жылулық!</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brown/85 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        ALINA HANDMADE шеберханасы сізге және жақындарыңызға арнап сүйіспеншілікпен жасалған әшекейлер, хош иісті шамдар, керамика және жеке сыйлық жиынтықтарын ұсынады.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#catalog" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brown text-cream font-semibold text-sm tracking-wide hover:bg-brown-dark transition-all shadow-lg shadow-brown/20 flex items-center justify-center space-x-2">
+                            <span>Каталогты көру</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#constructor" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-brown-dark border border-sand font-semibold text-sm tracking-wide hover:bg-beige transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-terracotta"></i>
+                            <span>Жеке тапсырыс беру</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sand/80 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif-title text-2xl sm:text-3xl font-bold text-brown-dark">500+</p>
+                            <p class="text-xs text-brown/75">Бақытты клиент</p>
+                        </div>
+                        <div>
+                            <p class="font-serif-title text-2xl sm:text-3xl font-bold text-brown-dark">100%</p>
+                            <p class="text-xs text-brown/75">Табиғи материал</p>
+                        </div>
+                        <div>
+                            <p class="font-serif-title text-2xl sm:text-3xl font-bold text-brown-dark">1–3 күн</p>
+                            <p class="text-xs text-brown/75">Дайындау мерзімі</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Image Showcase -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white bg-sand aspect-[4/3] sm:aspect-[5/4]">
+                        <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1000&q=80" 
+                             onerror="this.src='https://placehold.co/800x650/E4D8C5/3D2920?text=ALINA+HANDMADE'" 
+                             alt="Қолдан жасалған керамика және шамдар" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-sand/60">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-11 h-11 rounded-xl bg-beige flex items-center justify-center text-terracotta shrink-0">
+                                    <i class="fa-solid fa-gift text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-brown-dark">Мерекелік қаптама сыйлыққа!</p>
+                                    <p class="text-[11px] text-brown/75">Әрбір тапсырыс әдемі қорапшамен безендіріледі</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ADVANTAGES SECTION ==================== -->
+    <section class="py-14 bg-white border-y border-sand/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Advantage 1 -->
+                <div class="p-6 rounded-3xl bg-cream/70 border border-sand/60 flex items-start space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-beige text-terracotta flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-brown-dark">Таза қол еңбегі</h3>
+                        <p class="text-xs text-brown/80 mt-1 leading-relaxed">Әр бөлшек шебердің қолымен мұқият және махаббатпен жасалады.</p>
+                    </div>
+                </div>
+                <!-- Advantage 2 -->
+                <div class="p-6 rounded-3xl bg-cream/70 border border-sand/60 flex items-start space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-beige text-terracotta flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-brown-dark">Эко материалдар</h3>
+                        <p class="text-xs text-brown/80 mt-1 leading-relaxed">Табиғи саз, соя балауызы, таза мақта жіптер және табиғи тастар.</p>
+                    </div>
+                </div>
+                <!-- Advantage 3 -->
+                <div class="p-6 rounded-3xl bg-cream/70 border border-sand/60 flex items-start space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-beige text-terracotta flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-brown-dark">Дара дизайн</h3>
+                        <p class="text-xs text-brown/80 mt-1 leading-relaxed">Сіздің қалауыңыз бойынша есім жазу, түс пен өлшем таңдау мүмкіндігі.</p>
+                    </div>
+                </div>
+                <!-- Advantage 4 -->
+                <div class="p-6 rounded-3xl bg-cream/70 border border-sand/60 flex items-start space-x-4">
+                    <div class="w-12 h-12 rounded-2xl bg-beige text-terracotta flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-brown-dark">Жылдам жеткізу</h3>
+                        <p class="text-xs text-brown/80 mt-1 leading-relaxed">Қазақстанның барлық қалаларына сенімді әрі ұқыпты жеткізу.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCT CATALOG SECTION ==================== -->
+    <section id="catalog" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Біздің топтама</span>
+                <h2 class="text-3xl sm:text-5xl font-bold text-brown-dark mt-2">Танымал қолөнер бұйымдары</h2>
+                <p class="text-sm sm:text-base text-brown/80 mt-3">Өзіңізге ұнаған дайын бұйымды себетке қосыңыз немесе төмендегі конструктор арқылы жеке тапсырыс жасаңыз.</p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-filters" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+                <button onclick="filterProducts('Барлығы')" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brown text-cream transition-all shadow-sm">Барлығы (8)</button>
+                <button onclick="filterProducts('Әшекейлер')" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-brown-dark border border-sand hover:bg-beige transition-all">Әшекейлер</button>
+                <button onclick="filterProducts('Сыйлықтар')" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-brown-dark border border-sand hover:bg-beige transition-all">Сыйлық жиынтықтары</button>
+                <button onclick="filterProducts('Үй декоры')" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-brown-dark border border-sand hover:bg-beige transition-all">Шамдар & Керамика</button>
+                <button onclick="filterProducts('Тоқыма')" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-brown-dark border border-sand hover:bg-beige transition-all">Тоқыма & Сувенир</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Products will be dynamically rendered here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CUSTOM ORDER CONSTRUCTOR & PREPAYMENT CALCULATOR ==================== -->
+    <section id="constructor" class="py-16 sm:py-24 bg-beige/60 border-y border-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Интерактивті шеберхана</span>
+                <h2 class="text-3xl sm:text-5xl font-bold text-brown-dark mt-2">Жеке тапсырыс конструкторы</h2>
+                <p class="text-sm sm:text-base text-brown/80 mt-3">Өз қиялыңыздағы бұйымның сипаттамаларын таңдаңыз — жүйе бағасын және алдын ала төлем мөлшерін лезде есептеп береді.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Customization Form (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-[2rem] p-6 sm:p-8 shadow-xl shadow-brown/5 border border-sand/80 space-y-6">
+                    <div class="flex items-center justify-between border-b border-sand pb-4">
+                        <h3 class="text-2xl font-bold text-brown-dark flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-terracotta text-lg"></i>
+                            <span>1. Бұйым параметрлерін таңдаңыз</span>
+                        </h3>
+                        <span class="text-xs bg-beige text-brown-dark px-3 py-1 rounded-full font-medium">Авто-есептеу</span>
+                    </div>
+
+                    <!-- 1. Product Category -->
+                    <div>
+                        <label for="custom-category" class="block text-sm font-semibold text-brown-dark mb-2">Бұйым санаты:</label>
+                        <select id="custom-category" onchange="calculateCustomOrder()" class="w-full px-4 py-3.5 rounded-2xl bg-cream border border-sand text-brown-dark text-sm font-medium focus:outline-none focus:border-terracotta transition">
+                            <option value="Қолдан жасалған білезік" data-price="4500">Қолдан жасалған білезік (Базалық баға: 4 500 ₸)</option>
+                            <option value="Сыйлық қорабы" data-price="8500">Сыйлық қорабы (Базалық баға: 8 500 ₸)</option>
+                            <option value="Handmade әшекей (алқа/сырға)" data-price="5500">Handmade әшекей (алқа/сырға) (Базалық баға: 5 500 ₸)</option>
+                            <option value="Керамикалық бұйым (саптыаяқ/табақша)" data-price="7500">Керамикалық бұйым (саптыаяқ/табақша) (Базалық баға: 7 500 ₸)</option>
+                            <option value="Хош иісті соя шамы" data-price="4000">Хош иісті соя шамы (Базалық баға: 4 000 ₸)</option>
+                            <option value="Тоқыма бұйым (сөмке/ойыншық)" data-price="9000">Тоқыма бұйым (сөмке/ойыншық) (Базалық баға: 9 000 ₸)</option>
+                            <option value="Ұлттық нақыштағы сувенир" data-price="6000">Ұлттық нақыштағы сувенир (Базалық баға: 6 000 ₸)</option>
+                            <option value="Жеке VIP сыйлық жиынтығы" data-price="14000">Жеке VIP сыйлық жиынтығы (Базалық баға: 14 000 ₸)</option>
+                        </select>
+                    </div>
+
+                    <!-- 2. Color Selection -->
+                    <div>
+                        <label class="block text-sm font-semibold text-brown-dark mb-2">Негізгі түсін таңдаңыз:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="color-options">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="custom-color" value="Сүтті ақ (Крем)" checked onchange="calculateCustomOrder()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-sand bg-cream/50 peer-checked:border-brown peer-checked:bg-beige flex items-center space-x-2.5 transition">
+                                    <span class="w-5 h-5 rounded-full bg-[#FAF7F2] border border-brown/30 shrink-0"></span>
+                                    <span class="text-xs font-medium text-brown-dark">Сүтті ақ</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="custom-color" value="Жылы бежевый" onchange="calculateCustomOrder()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-sand bg-cream/50 peer-checked:border-brown peer-checked:bg-beige flex items-center space-x-2.5 transition">
+                                    <span class="w-5 h-5 rounded-full bg-[#DFCBB0] border border-brown/30 shrink-0"></span>
+                                    <span class="text-xs font-medium text-brown-dark">Жылы бежевый</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="custom-color" value="Терракота / Қоңыр" onchange="calculateCustomOrder()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-sand bg-cream/50 peer-checked:border-brown peer-checked:bg-beige flex items-center space-x-2.5 transition">
+                                    <span class="w-5 h-5 rounded-full bg-[#A67B5B] shrink-0"></span>
+                                    <span class="text-xs font-medium text-brown-dark">Терракота</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="custom-color" value="Нәзік қызғылт" onchange="calculateCustomOrder()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-sand bg-cream/50 peer-checked:border-brown peer-checked:bg-beige flex items-center space-x-2.5 transition">
+                                    <span class="w-5 h-5 rounded-full bg-[#E8C5C1] shrink-0"></span>
+                                    <span class="text-xs font-medium text-brown-dark">Нәзік қызғылт</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="custom-color" value="Зәйтүн жасыл" onchange="calculateCustomOrder()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-sand bg-cream/50 peer-checked:border-brown peer-checked:bg-beige flex items-center space-x-2.5 transition">
+                                    <span class="w-5 h-5 rounded-full bg-[#8D9B7E] shrink-0"></span>
+                                    <span class="text-xs font-medium text-brown-dark">Зәйтүн жасыл</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="custom-color" value="Алтын / Қара" onchange="calculateCustomOrder()" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-sand bg-cream/50 peer-checked:border-brown peer-checked:bg-beige flex items-center space-x-2.5 transition">
+                                    <span class="w-5 h-5 rounded-full bg-[#3D2920] shrink-0"></span>
+                                    <span class="text-xs font-medium text-brown-dark">Қою шоколад</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 3. Size & Material Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="custom-size" class="block text-sm font-semibold text-brown-dark mb-2">Өлшемі:</label>
+                            <select id="custom-size" onchange="calculateCustomOrder()" class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-brown-dark text-sm font-medium focus:outline-none focus:border-terracotta">
+                                <option value="S (Кіші)" data-extra="0">S — Кіші (+0 ₸)</option>
+                                <option value="M (Орташа - Стандарт)" data-extra="1000" selected>M — Орташа (+1 000 ₸)</option>
+                                <option value="L (Үлкен)" data-extra="2500">L — Үлкен (+2 500 ₸)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="custom-material" class="block text-sm font-semibold text-brown-dark mb-2">Материалы:</label>
+                            <select id="custom-material" onchange="calculateCustomOrder()" class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-brown-dark text-sm font-medium focus:outline-none focus:border-terracotta">
+                                <option value="Табиғи мақта / Зығыр" data-extra="0">Табиғи мақта / Зығыр (+0 ₸)</option>
+                                <option value="Ақ саз және глазурь" data-extra="1500">Ақ саз және глазурь (+1 500 ₸)</option>
+                                <option value="100% соя балауызы және эфир майы" data-extra="1000">100% соя балауызы (+1 000 ₸)</option>
+                                <option value="Табиғи тастар және күміс жалатылған фурнитура" data-extra="2500">Табиғи тастар + фурнитура (+2 500 ₸)</option>
+                                <option value="Эко-ағаш және эпоксидті шайыр" data-extra="2000">Эко-ағаш және шайыр (+2 000 ₸)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 4. Personal Inscription / Name -->
+                    <div>
+                        <label for="custom-inscription" class="block text-sm font-semibold text-brown-dark mb-2">
+                            Жеке жазу немесе есім (гравировка / ашықхатқа):
+                            <span class="text-xs font-normal text-terracotta ml-1">(+800 ₸ егер толтырылса)</span>
+                        </label>
+                        <input type="text" id="custom-inscription" oninput="calculateCustomOrder()" placeholder="Мысалы: «Айданаға шын жүректен» немесе «Alina»" class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-brown-dark text-sm focus:outline-none focus:border-terracotta">
+                    </div>
+
+                    <!-- 5. Additional Wishes -->
+                    <div>
+                        <label for="custom-wishes" class="block text-sm font-semibold text-brown-dark mb-2">Қосымша тілектер мен ескертпелер:</label>
+                        <textarea id="custom-wishes" rows="2" oninput="calculateCustomOrder()" placeholder="Қаптама түсі, жеткізу күні немесе ерекше бөлшектер туралы жазыңыз..." class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-brown-dark text-sm focus:outline-none focus:border-terracotta"></textarea>
+                    </div>
+
+                    <!-- 6. Reference Image Upload -->
+                    <div>
+                        <label class="block text-sm font-semibold text-brown-dark mb-2">Үлгі сурет жүктеу (қалауыңыз бойынша):</label>
+                        <div class="flex items-center space-x-4">
+                            <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-beige hover:bg-sand text-brown-dark text-xs font-semibold transition flex items-center space-x-2 border border-sand">
+                                <i class="fa-solid fa-cloud-arrow-up text-terracotta"></i>
+                                <span>Сурет таңдау</span>
+                                <input type="file" id="custom-image" accept="image/*" onchange="handleReferenceImage(event)" class="hidden">
+                            </label>
+                            <span id="image-file-name" class="text-xs text-brown/70 truncate max-w-[200px]">Файл таңдалмаған</span>
+                        </div>
+                        <div id="image-preview-container" class="hidden mt-3 relative inline-block">
+                            <img id="image-preview" src="" alt="Үлгі сурет" class="h-24 w-24 object-cover rounded-xl border border-sand shadow-sm">
+                            <button type="button" onclick="removeReferenceImage()" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-brown text-white text-xs flex items-center justify-center shadow">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Summary, Prepayment Calculator & WhatsApp Checkout (5 cols) -->
+                <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+                    <div class="bg-white rounded-[2rem] p-6 sm:p-8 shadow-xl shadow-brown/5 border border-sand/80 space-y-6">
+                        <h3 class="text-2xl font-bold text-brown-dark border-b border-sand pb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-terracotta text-lg"></i>
+                            <span>2. Тапсырыс қорытындысы және Есептегіш</span>
+                        </h3>
+
+                        <!-- Live Summary Box -->
+                        <div class="bg-cream rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm border border-sand/70">
+                            <div class="flex justify-between">
+                                <span class="text-brown/75">Бұйым:</span>
+                                <span id="summary-category" class="font-semibold text-brown-dark text-right">Қолдан жасалған білезік</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-brown/75">Түсі:</span>
+                                <span id="summary-color" class="font-semibold text-brown-dark">Сүтті ақ (Крем)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-brown/75">Өлшемі:</span>
+                                <span id="summary-size" class="font-semibold text-brown-dark">M (Орташа - Стандарт)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-brown/75">Материалы:</span>
+                                <span id="summary-material" class="font-semibold text-brown-dark text-right max-w-[60%]">Табиғи мақта / Зығыр</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-brown/75">Жеке жазу:</span>
+                                <span id="summary-inscription" class="font-semibold text-brown-dark italic">Жоқ</span>
+                            </div>
+                        </div>
+
+                        <!-- Prepayment Percentage Selector -->
+                        <div>
+                            <label class="block text-sm font-semibold text-brown-dark mb-2.5">Алдын ала төлем (Предоплата) мөлшерін таңдаңыз:</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" onclick="setPrepayment(30)" id="prepay-btn-30" class="prepay-btn py-3 rounded-xl border border-sand bg-cream text-brown-dark font-bold text-sm transition">30%</button>
+                                <button type="button" onclick="setPrepayment(50)" id="prepay-btn-50" class="prepay-btn py-3 rounded-xl border-2 border-brown bg-brown text-cream font-bold text-sm shadow-md transition">50%</button>
+                                <button type="button" onclick="setPrepayment(70)" id="prepay-btn-70" class="prepay-btn py-3 rounded-xl border border-sand bg-cream text-brown-dark font-bold text-sm transition">70%</button>
+                            </div>
+                        </div>
+
+                        <!-- Financial Breakdown -->
+                        <div class="bg-beige/80 rounded-2xl p-5 space-y-3 border border-sand">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-brown-dark font-medium">Жалпы тапсырыс бағасы:</span>
+                                <span id="calc-total-price" class="text-xl font-bold text-brown-dark">5 500 ₸</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm text-terracotta font-semibold">
+                                <span>Алдын ала төлем (<span id="calc-prepay-percent">50</span>%):</span>
+                                <span id="calc-prepay-amount" class="text-lg font-bold">2 750 ₸</span>
+                            </div>
+                            <div class="border-t border-sand pt-2.5 flex justify-between items-center text-sm">
+                                <span class="text-brown/80">Қалған төлем (дайын болғанда):</span>
+                                <span id="calc-remaining-amount" class="font-bold text-brown-dark">2 750 ₸</span>
+                            </div>
+                        </div>
+
+                        <!-- Customer Contact Details for Custom Order -->
+                        <div class="space-y-3 pt-1">
+                            <p class="text-xs font-bold uppercase tracking-wider text-brown/75">Тапсырыс берушінің деректері:</p>
+                            <input type="text" id="custom-client-name" placeholder="Сіздің атыңыз *" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-brown-dark focus:outline-none focus:border-terracotta">
+                            <input type="tel" id="custom-client-phone" placeholder="Телефон нөміріңіз (+7 7XX XXX XX XX) *" class="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm text-brown-dark focus:outline-none focus:border-terracotta">
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="space-y-3 pt-2">
+                            <button type="button" onclick="orderCustomViaWhatsApp()" class="w-full py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow-lg shadow-green-600/20 transition-all flex items-center justify-center space-x-2.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>WhatsApp арқылы тапсырыс беру</span>
+                            </button>
+                            <button type="button" onclick="addCustomToCart()" class="w-full py-3.5 px-6 rounded-2xl bg-brown hover:bg-brown-dark text-cream font-semibold text-sm transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Жеке тапсырысты себетке қосу</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CUSTOMER REVIEWS SECTION ==================== -->
+    <section class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Клиенттер пікірі</span>
+                <h2 class="text-3xl sm:text-5xl font-bold text-brown-dark mt-2">Біз туралы жылы лебіздер</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-7 rounded-3xl border border-sand/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-500 text-xs space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-brown/90 italic leading-relaxed">«Құрбымның туған күніне жеке сыйлық жиынтығына тапсырыс бердім. Иісті шамы мен білезігі өте нәзік әрі сапалы жасалған. Қаптамасы тіпті бөлек өнер!»</p>
+                    </div>
+                    <div class="flex items-center space-x-3 mt-6 pt-4 border-t border-sand/60">
+                        <div class="w-10 h-10 rounded-full bg-beige text-brown-dark font-bold flex items-center justify-center text-sm">АҚ</div>
+                        <div>
+                            <p class="text-sm font-bold text-brown-dark">Аружан Қасымова</p>
+                            <p class="text-xs text-brown/65">Алматы қаласы</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-7 rounded-3xl border border-sand/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-500 text-xs space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-brown/90 italic leading-relaxed">«Керамикалық саптыаяққа анамның есімін жаздырып алдым. 50% алдын ала төлем жасап, 2 күнде қолыма алдым. Алинаға үлкен рахмет, қолыңыз дерт көрмесін!»</p>
+                    </div>
+                    <div class="flex items-center space-x-3 mt-6 pt-4 border-t border-sand/60">
+                        <div class="w-10 h-10 rounded-full bg-beige text-brown-dark font-bold flex items-center justify-center text-sm">ДН</div>
+                        <div>
+                            <p class="text-sm font-bold text-brown-dark">Динара Нұрланқызы</p>
+                            <p class="text-xs text-brown/65">Астана қаласы</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-7 rounded-3xl border border-sand/80 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-500 text-xs space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-brown/90 italic leading-relaxed">«Тоқыма сөмке мен соя шамына тапсырыс бердім. Үйге ерекше жайлылық сыйлайды. Бағасы да қолжетімді, қызмет көрсету деңгейі өте жоғары.»</p>
+                    </div>
+                    <div class="flex items-center space-x-3 mt-6 pt-4 border-t border-sand/60">
+                        <div class="w-10 h-10 rounded-full bg-beige text-brown-dark font-bold flex items-center justify-center text-sm">МС</div>
+                        <div>
+                            <p class="text-sm font-bold text-brown-dark">Мәдина Серікбай</p>
+                            <p class="text-xs text-brown/65">Шымкент қаласы</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT US & CONTACT SECTION ==================== -->
+    <section id="about" class="py-16 sm:py-24 bg-white border-t border-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- About Image -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-[2rem] overflow-hidden shadow-xl border-4 border-beige aspect-[4/5]">
+                        <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/600x750/F2ECE1/3D2920?text=ALINA+HANDMADE+Studio'" 
+                             alt="ALINA HANDMADE шеберханасы" 
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- About Text & Contact -->
+                <div id="contact" class="lg:col-span-7 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Біз туралы</span>
+                    <h2 class="text-3xl sm:text-5xl font-bold text-brown-dark">Шығармашылық пен сүйіспеншілікке толы шеберхана</h2>
+                    <p class="text-sm sm:text-base text-brown/85 leading-relaxed">
+                        <strong>ALINA HANDMADE</strong> — бұл жай ғана қолөнер дүкені емес, әрбір бұйымға жан бітіретін шығармашылық кеңістік. Біз зауыттық біркелкі заттардың орнына, адам жанына жылулық сыйлайтын бірегей қолөнер туындыларын жасаймыз.
+                    </p>
+                    <p class="text-sm sm:text-base text-brown/85 leading-relaxed">
+                        Әрбір әшекей, керамика ыдысы, хош иісті шам және сыйлық қорабы мұқият таңдалған табиғи материалдардан қолмен әзірленеді. Біздің басты мақсатымыз — сіздің ерекше сәттеріңізді ұмытылмас ету.
+                    </p>
+
+                    <!-- Contact Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 rounded-2xl bg-cream border border-sand flex items-start space-x-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-white text-terracotta flex items-center justify-center shrink-0 shadow-sm">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-brown-dark">Жұмыс уақыты</h4>
+                                <p class="text-xs text-brown/80 mt-0.5">Дүйсенбі – Жексенбі</p>
+                                <p class="text-xs font-semibold text-brown-dark">09:00 – 21:00</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-cream border border-sand flex items-start space-x-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-white text-terracotta flex items-center justify-center shrink-0 shadow-sm">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-brown-dark">Мекенжайымыз</h4>
+                                <p class="text-xs text-brown/80 mt-0.5">Қазақстан, Алматы қ.</p>
+                                <p class="text-xs font-semibold text-brown-dark">Барлық өңірге жеткізу бар</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social & Direct Action Buttons -->
+                    <div class="flex flex-wrap gap-4 pt-3">
+                        <a href="https://wa.me/77765749955?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5!%20ALINA%20HANDMADE%20%D0%B4%D2%AF%D0%BA%D0%B5%D0%BD%D1%96%D0%BD%D0%B5%D0%BD%20%D0%B1%D2%B1%D0%B9%D1%8B%D0%BC%20%D1%82%D1%83%D1%80%D0%B0%D0%BB%D1%8B%20%D0%B1%D1%96%D0%BB%D0%B3%D1%96%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96." 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow-md transition flex items-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp арқылы жазу</span>
+                        </a>
+
+                        <a href="https://instagram.com/alina.handmade.kz" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white font-bold text-sm shadow-md hover:opacity-95 transition flex items-center space-x-2">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                            <span>@alina.handmade.kz</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-brown-dark text-cream/90 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-cream/15">
+                <!-- Brand Info -->
+                <div class="space-y-3">
+                    <span class="font-serif-title text-3xl font-bold tracking-wider text-white block">ALINA HANDMADE</span>
+                    <p class="text-xs text-cream/75 leading-relaxed max-w-sm">
+                        Әр бұйымда — ерекше жылулық! Қолдан жасалған бірегей әшекейлер, шамдар, керамика және жеке сыйлық жиынтықтары.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-sand">Бөлімдер</h4>
+                    <ul class="space-y-2 text-xs text-cream/80">
+                        <li><a href="#home" class="hover:text-white transition">Басты бет</a></li>
+                        <li><a href="#catalog" class="hover:text-white transition">Өнімдер каталогы</a></li>
+                        <li><a href="#constructor" class="hover:text-white transition">Жеке тапсырыс конструкторы</a></li>
+                        <li><a href="#about" class="hover:text-white transition">Біз туралы және байланыс</a></li>
+                    </ul>
+                </div>
+
+                <!-- Student / Project Information -->
+                <div class="space-y-3 bg-white/5 p-5 rounded-2xl border border-white/10">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-sand">Жоба авторы туралы мәлімет</h4>
+                    <ul class="space-y-1.5 text-xs text-cream/85">
+                        <li><span class="text-cream/60">Студент:</span> <strong>Слямханова Алина</strong></li>
+                        <li><span class="text-cream/60">Тобы:</span> <strong>АЖиОЗ 26-4</strong></li>
+                        <li><span class="text-cream/60">Жоба тақырыбы:</span> <strong>Қолөнер / Handmade дүкені</strong></li>
+                        <li><span class="text-cream/60">Байланыс тел.:</span> <strong>+7 776 574 99 55</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-cream/60 gap-4">
+                <p>© 2026 ALINA HANDMADE. Барлық құқықтар қорғалған.</p>
+                <p>Сүйіспеншілікпен жасалған авторлық жоба</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SHOPPING CART SLIDE-OVER DRAWER ==================== -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-brown-dark/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Cart Header -->
+        <div class="p-6 bg-white border-b border-sand flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <i class="fa-solid fa-bag-shopping text-terracotta text-xl"></i>
+                <h3 class="text-2xl font-bold text-brown-dark">Сіздің себетіңіз</h3>
+            </div>
+            <button onclick="toggleCart()" aria-label="Себетті жабу" class="w-9 h-9 rounded-full bg-beige hover:bg-sand text-brown-dark flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Dynamic Cart Items -->
+        </div>
+
+        <!-- Cart Footer & WhatsApp Checkout -->
+        <div id="cart-footer" class="p-6 bg-white border-t border-sand space-y-4">
+            <!-- Prepayment selector inside Cart -->
+            <div class="bg-cream p-3.5 rounded-2xl border border-sand space-y-2.5">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="font-semibold text-brown-dark">Алдын ала төлем мөлшері:</span>
+                    <div class="flex space-x-1.5">
+                        <button type="button" onclick="setCartPrepayment(30)" id="cart-prepay-30" class="cart-prepay-btn px-2.5 py-1 rounded-lg border border-sand bg-white text-brown-dark font-bold">30%</button>
+                        <button type="button" onclick="setCartPrepayment(50)" id="cart-prepay-50" class="cart-prepay-btn px-2.5 py-1 rounded-lg border border-brown bg-brown text-white font-bold">50%</button>
+                        <button type="button" onclick="setCartPrepayment(70)" id="cart-prepay-70" class="cart-prepay-btn px-2.5 py-1 rounded-lg border border-sand bg-white text-brown-dark font-bold">70%</button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between text-sm pt-1 border-t border-sand/60">
+                    <span class="text-brown/80">Жалпы сомасы:</span>
+                    <span id="cart-total-price" class="font-bold text-lg text-brown-dark">0 ₸</span>
+                </div>
+                <div class="flex justify-between text-xs text-terracotta font-semibold">
+                    <span>Алдын ала төлем (<span id="cart-prepay-percent">50</span>%):</span>
+                    <span id="cart-prepay-amount">0 ₸</span>
+                </div>
+                <div class="flex justify-between text-xs text-brown/75">
+                    <span>Қалған сома:</span>
+                    <span id="cart-remaining-amount">0 ₸</span>
+                </div>
+            </div>
+
+            <!-- Customer Name & Phone for Cart Order -->
+            <div class="grid grid-cols-1 gap-2.5">
+                <input type="text" id="cart-client-name" placeholder="Аты-жөніңіз *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs text-brown-dark focus:outline-none focus:border-terracotta">
+                <input type="tel" id="cart-client-phone" placeholder="Телефон нөміріңіз (+7 7XX...) *" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs text-brown-dark focus:outline-none focus:border-terracotta">
+                <input type="text" id="cart-client-wishes" placeholder="Қосымша тілектер (қалауыңыз бойынша)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs text-brown-dark focus:outline-none focus:border-terracotta">
+            </div>
+
+            <button type="button" onclick="checkoutCartViaWhatsApp()" class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow-lg transition flex items-center justify-center space-x-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>WhatsApp арқылы тапсырыс беру</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4">
+        <div class="bg-brown-dark text-cream px-5 py-3 rounded-2xl shadow-2xl border border-sand/30 flex items-center space-x-3 text-xs sm:text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-[#25D366] text-base"></i>
+            <span id="toast-message">Хабарлама</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // Store WhatsApp Phone Number (Placeholder as requested - easily replaceable)
+        const WHATSAPP_NUMBER = "77765749955";
+
+        // 1. PRODUCT CATALOG DATA (8 authentic handmade products in Kazakh)
+        const productsData = [
+            {
+                id: 1,
+                name: "Қолдан жасалған білезіктер",
+                category: "Әшекейлер",
+                price: 4500,
+                description: "Табиғи інжу мен нәзік тастардан қолмен өрілген білезік. Күнделікті және мерекелік образға тамаша үйлеседі.",
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 2,
+                name: "Сыйлық қораптары",
+                category: "Сыйлықтар",
+                price: 8900,
+                description: "Ішінде хош иісті шам, табиғи сабын және құттықтау ашықхаты бар сәнді авторлық сыйлық қорабы.",
+                image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 3,
+                name: "Handmade әшекейлер",
+                category: "Әшекейлер",
+                price: 5800,
+                description: "Эпоксидті шайыр мен кептірілген дала гүлдерінен жасалған ерекше сырғалар мен алқа жиынтығы.",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 4,
+                name: "Керамикалық бұйымдар",
+                category: "Үй декоры",
+                price: 7500,
+                description: "Ақ саздан қолмен иленіп, пеште күйдірілген эстетикалық саптыаяқ пен табақша.",
+                image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 5,
+                name: "Қолдан жасалған шамдар",
+                category: "Үй декоры",
+                price: 4200,
+                description: "100% табиғи соя балауызы мен ваниль-сандал эфир майынан жасалған ағаш білтелі хош иісті шам.",
+                image: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 6,
+                name: "Тоқыма бұйымдар",
+                category: "Тоқыма",
+                price: 9500,
+                description: "Таза мақта жіптен ілмекпен тоқылған сәнді сөмке және балаларға арналған жұмсақ эко-ойыншық.",
+                image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 7,
+                name: "Сувенирлер",
+                category: "Тоқыма",
+                price: 6200,
+                description: "Ұлттық ою-өрнекпен безендірілген, ағаш пен киізден жасалған естелік кәдесый.",
+                image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 8,
+                name: "Жеке сыйлық жиынтықтары",
+                category: "Сыйлықтар",
+                price: 13500,
+                description: "Тұтынушының есімі жазылған керамика ыдыс, хош иісті шам және қолөнер тәттілері бар VIP бокс.",
+                image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        // 2. STATE MANAGEMENT
+        let cart = [];
+        let customPrepayPercent = 50;
+        let cartPrepayPercent = 50;
+        let uploadedReferenceFileName = "";
+
+        // Format currency in Kazakhstani Tenge (₸)
+        function formatPrice(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+        }
+
+        // Custom Toast Notification (No alert() used!)
+        function showToast(message, isError = false) {
+            const toastBox = document.getElementById("toast-box");
+            const toastMsg = document.getElementById("toast-message");
+            const toastIcon = document.getElementById("toast-icon");
+
+            toastMsg.textContent = message;
+            if (isError) {
+                toastIcon.className = "fa-solid fa-circle-exclamation text-amber-400 text-base";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-check text-[#25D366] text-base";
+            }
+
+            toastBox.classList.remove("opacity-0", "translate-y-4");
+            toastBox.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toastBox.classList.remove("opacity-100", "translate-y-0");
+                toastBox.classList.add("opacity-0", "translate-y-4");
+            }, 3200);
+        }
+
+        // 3. RENDER CATALOG PRODUCTS
+        function renderProducts(category = "Барлығы") {
+            const grid = document.getElementById("products-grid");
+            grid.innerHTML = "";
+
+            const filtered = category === "Барлығы" 
+                ? productsData 
+                : productsData.filter(item => item.category === category);
+
+            filtered.forEach(product => {
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-3xl overflow-hidden border border-sand/80 shadow-sm card-hover flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative aspect-[4/3] bg-beige overflow-hidden">
+                            <img src="${product.image}" 
+                                 onerror="this.src='https://placehold.co/600x450/F2ECE1/3D2920?text=${encodeURIComponent(product.name)}'" 
+                                 alt="${product.name}" 
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-brown-dark shadow-xs">
+                                ${product.category}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-bold text-xl text-brown-dark leading-snug">${product.name}</h3>
+                            </div>
+                            <p class="text-xs text-brown/80 mt-2 line-clamp-3 leading-relaxed">${product.description}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-sand/40 mt-2">
+                        <div>
+                            <span class="text-[11px] text-brown/60 block">Бағасы:</span>
+                            <span class="text-lg font-bold text-brown-dark">${formatPrice(product.price)}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id})" class="px-4 py-2.5 rounded-xl bg-brown hover:bg-terracotta text-cream text-xs font-semibold transition-all shadow-sm flex items-center space-x-1.5 active:scale-95">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Себетке қосу</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                if (btn.textContent.includes(category)) {
+                    btn.className = "filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brown text-cream transition-all shadow-sm";
+                } else {
+                    btn.className = "filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-brown-dark border border-sand hover:bg-beige transition-all";
+                }
+            });
+            renderProducts(category);
+        }
+
+        // 4. SHOPPING CART FUNCTIONS (WITH LOCAL STORAGE)
+        function loadCartFromStorage() {
+            try {
+                const saved = localStorage.getItem("alina_handmade_cart");
+                if (saved) {
+                    cart = JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error("LocalStorage оқу қатесі:", e);
+                cart = [];
+            }
+            updateCartUI();
+        }
+
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem("alina_handmade_cart", JSON.stringify(cart));
+            } catch (e) {
+                console.error("LocalStorage сақтау қатесі:", e);
+            }
+        }
+
+        function addToCart(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId && !item.isCustom);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1,
+                    isCustom: false,
+                    details: ""
+                });
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+            showToast(`«${product.name}» себетке қосылды!`);
+        }
+
+        function updateCartQuantity(index, delta) {
+            if (!cart[index]) return;
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCartToStorage();
+            updateCartUI();
+            showToast("Тауар себеттен өшірілді");
+        }
+
+        function setCartPrepayment(percent) {
+            cartPrepayPercent = percent;
+            [30, 50, 70].forEach(p => {
+                const btn = document.getElementById(`cart-prepay-${p}`);
+                if (p === percent) {
+                    btn.className = "cart-prepay-btn px-2.5 py-1 rounded-lg border border-brown bg-brown text-white font-bold";
+                } else {
+                    btn.className = "cart-prepay-btn px-2.5 py-1 rounded-lg border border-sand bg-white text-brown-dark font-bold";
+                }
+            });
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById("cart-badge");
+            const container = document.getElementById("cart-items-container");
+            const footer = document.getElementById("cart-footer");
+
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalCount;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+                        <div class="w-20 h-20 rounded-full bg-beige flex items-center justify-center text-terracotta text-3xl">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-brown-dark">Себетіңіз әзірге бос</h4>
+                            <p class="text-xs text-brown/75 mt-1 max-w-xs">Каталогтан ұнаған қолөнер бұйымдарын таңдап, себетке қосыңыз.</p>
+                        </div>
+                        <button onclick="toggleCart()" class="px-6 py-2.5 rounded-xl bg-brown text-cream text-xs font-semibold">Каталогқа оралу</button>
+                    </div>
+                `;
+                footer.classList.add("hidden");
+                return;
+            }
+
+            footer.classList.remove("hidden");
+            container.innerHTML = "";
+
+            let totalSum = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                totalSum += itemTotal;
+
+                const row = document.createElement("div");
+                row.className = "bg-white p-3.5 rounded-2xl border border-sand flex gap-3.5 items-center shadow-xs";
+                row.innerHTML = `
+                    <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/F2ECE1/3D2920?text=Handmade'" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-beige">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-bold text-brown-dark truncate">${item.name}</h4>
+                        ${item.details ? `<p class="text-[11px] text-brown/70 line-clamp-2 mt-0.5">${item.details}</p>` : ""}
+                        <p class="text-xs font-bold text-terracotta mt-1">${formatPrice(item.price)}</p>
+                        
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="inline-flex items-center rounded-lg bg-cream border border-sand">
+                                <button onclick="updateCartQuantity(${index}, -1)" class="w-7 h-7 flex items-center justify-center text-brown-dark hover:bg-beige rounded-l-lg text-xs font-bold">−</button>
+                                <span class="px-2.5 text-xs font-bold text-brown-dark">${item.quantity}</span>
+                                <button onclick="updateCartQuantity(${index}, 1)" class="w-7 h-7 flex items-center justify-center text-brown-dark hover:bg-beige rounded-r-lg text-xs font-bold">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${index})" aria-label="Өшіру" class="text-xs text-brown/50 hover:text-red-600 p-1 transition">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            const prepayAmount = Math.round((totalSum * cartPrepayPercent) / 100);
+            const remainingAmount = totalSum - prepayAmount;
+
+            document.getElementById("cart-total-price").textContent = formatPrice(totalSum);
+            document.getElementById("cart-prepay-percent").textContent = cartPrepayPercent;
+            document.getElementById("cart-prepay-amount").textContent = formatPrice(prepayAmount);
+            document.getElementById("cart-remaining-amount").textContent = formatPrice(remainingAmount);
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById("cart-drawer");
+            const overlay = document.getElementById("cart-overlay");
+            const isClosed = drawer.classList.contains("translate-x-full");
+
+            if (isClosed) {
+                drawer.classList.remove("translate-x-full");
+                overlay.classList.remove("hidden");
+            } else {
+                drawer.classList.add("translate-x-full");
+                overlay.classList.add("hidden");
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const icon = document.getElementById("mobile-menu-icon");
+            menu.classList.toggle("hidden");
+            icon.classList.toggle("fa-bars");
+            icon.classList.toggle("fa-xmark");
+        }
+
+        // 5. CUSTOM ORDER CONSTRUCTOR & PREPAYMENT CALCULATOR
+        function getCustomOrderState() {
+            const catSelect = document.getElementById("custom-category");
+            const category = catSelect.value;
+            const basePrice = parseInt(catSelect.options[catSelect.selectedIndex].dataset.price, 10) || 0;
+
+            const colorEl = document.querySelector('input[name="custom-color"]:checked');
+            const color = colorEl ? colorEl.value : "Сүтті ақ (Крем)";
+
+            const sizeSelect = document.getElementById("custom-size");
+            const size = sizeSelect.value;
+            const sizeExtra = parseInt(sizeSelect.options[sizeSelect.selectedIndex].dataset.extra, 10) || 0;
+
+            const matSelect = document.getElementById("custom-material");
+            const material = matSelect.value;
+            const matExtra = parseInt(matSelect.options[matSelect.selectedIndex].dataset.extra, 10) || 0;
+
+            const inscription = document.getElementById("custom-inscription").value.trim();
+            const inscriptionExtra = inscription.length > 0 ? 800 : 0;
+
+            const wishes = document.getElementById("custom-wishes").value.trim();
+
+            const totalPrice = basePrice + sizeExtra + matExtra + inscriptionExtra;
+            const prepayAmount = Math.round((totalPrice * customPrepayPercent) / 100);
+            const remainingAmount = totalPrice - prepayAmount;
+
+            return {
+                category,
+                color,
+                size,
+                material,
+                inscription,
+                wishes,
+                referenceFile: uploadedReferenceFileName,
+                totalPrice,
+                prepayPercent: customPrepayPercent,
+                prepayAmount,
+                remainingAmount
+            };
+        }
+
+        function calculateCustomOrder() {
+            const state = getCustomOrderState();
+
+            // Update Summary DOM
+            document.getElementById("summary-category").textContent = state.category;
+            document.getElementById("summary-color").textContent = state.color;
+            document.getElementById("summary-size").textContent = state.size;
+            document.getElementById("summary-material").textContent = state.material;
+            document.getElementById("summary-inscription").textContent = state.inscription ? `«${state.inscription}»` : "Жоқ";
+
+            // Update Calculator DOM
+            document.getElementById("calc-total-price").textContent = formatPrice(state.totalPrice);
+            document.getElementById("calc-prepay-percent").textContent = state.prepayPercent;
+            document.getElementById("calc-prepay-amount").textContent = formatPrice(state.prepayAmount);
+            document.getElementById("calc-remaining-amount").textContent = formatPrice(state.remainingAmount);
+        }
+
+        function setPrepayment(percent) {
+            customPrepayPercent = percent;
+            [30, 50, 70].forEach(p => {
+                const btn = document.getElementById(`prepay-btn-${p}`);
+                if (p === percent) {
+                    btn.className = "prepay-btn py-3 rounded-xl border-2 border-brown bg-brown text-cream font-bold text-sm shadow-md transition";
+                } else {
+                    btn.className = "prepay-btn py-3 rounded-xl border border-sand bg-cream text-brown-dark font-bold text-sm transition";
+                }
+            });
+            calculateCustomOrder();
+        }
+
+        // Reference image handler
+        function handleReferenceImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            uploadedReferenceFileName = file.name;
+            document.getElementById("image-file-name").textContent = file.name;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById("image-preview").src = e.target.result;
+                document.getElementById("image-preview-container").classList.remove("hidden");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeReferenceImage() {
+            uploadedReferenceFileName = "";
+            document.getElementById("custom-image").value = "";
+            document.getElementById("image-file-name").textContent = "Файл таңдалмаған";
+            document.getElementById("image-preview-container").classList.add("hidden");
+        }
+
+        function addCustomToCart() {
+            const state = getCustomOrderState();
+            const detailsText = `Түсі: ${state.color}, Өлшемі: ${state.size}, Материал: ${state.material}${state.inscription ? `, Жазу: «${state.inscription}»` : ""}`;
+
+            cart.push({
+                id: Date.now(),
+                name: `Жеке тапсырыс: ${state.category}`,
+                price: state.totalPrice,
+                image: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=400&q=80",
+                quantity: 1,
+                isCustom: true,
+                details: detailsText
+            });
+
+            saveCartToStorage();
+            updateCartUI();
+            showToast("Жеке тапсырысыңыз себетке қосылды!");
+        }
+
+        // 6. WHATSAPP ORDER GENERATION (CUSTOM ORDER & CART ORDER)
+        function orderCustomViaWhatsApp() {
+            const clientName = document.getElementById("custom-client-name").value.trim();
+            const clientPhone = document.getElementById("custom-client-phone").value.trim();
+
+            if (!clientName || !clientPhone) {
+                showToast("Тапсырыс беру үшін атыңыз бен телефон нөміріңізді енгізіңіз!", true);
+                document.getElementById("custom-client-name").focus();
+                return;
+            }
+
+            const state = getCustomOrderState();
+
+            const messageLines = [
+                `Сәлеметсіз бе, ALINA HANDMADE! ✨`,
+                `Мен жеке тапсырыс бергім келеді:`,
+                ``,
+                `👤 Клиент: ${clientName}`,
+                `📞 Телефон: ${clientPhone}`,
+                `🎁 Бұйым санаты: ${state.category}`,
+                `🎨 Түсі: ${state.color}`,
+                `📏 Өлшемі: ${state.size}`,
+                `🧵 Материалы: ${state.material}`,
+                `✍️ Жеке жазу/есім: ${state.inscription ? state.inscription : "Жоқ"}`,
+                `🖼️ Үлгі сурет: ${state.referenceFile ? `Жүктелді (${state.referenceFile} - чатта жіберемін)` : "Жоқ"}`,
+                `📝 Қосымша тілектер: ${state.wishes ? state.wishes : "Жоқ"}`,
+                ``,
+                `💰 Жалпы бағасы: ${formatPrice(state.totalPrice)}`,
+                `💳 Алдын ала төлем (${state.prepayPercent}%): ${formatPrice(state.prepayAmount)}`,
+                `💵 Қалған төлем: ${formatPrice(state.remainingAmount)}`
+            ];
+
+            const encodedMessage = encodeURIComponent(messageLines.join("\n"));
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        }
+
+        function checkoutCartViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Себетіңіз бос!", true);
+                return;
+            }
+
+            const clientName = document.getElementById("cart-client-name").value.trim();
+            const clientPhone = document.getElementById("cart-client-phone").value.trim();
+            const clientWishes = document.getElementById("cart-client-wishes").value.trim();
+
+            if (!clientName || !clientPhone) {
+                showToast("Аты-жөніңіз бен телефон нөміріңізді енгізіңіз!", true);
+                document.getElementById("cart-client-name").focus();
+                return;
+            }
+
+            let totalSum = 0;
+            const itemsListText = cart.map((item, idx) => {
+                const lineTotal = item.price * item.quantity;
+                totalSum += lineTotal;
+                const detailStr = item.details ? ` (${item.details})` : "";
+                return `${idx + 1}. ${item.name}${detailStr} — ${item.quantity} дана × ${formatPrice(item.price)} = ${formatPrice(lineTotal)}`;
+            }).join("\n");
+
+            const prepayAmount = Math.round((totalSum * cartPrepayPercent) / 100);
+            const remainingAmount = totalSum - prepayAmount;
+
+            const messageLines = [
+                `Сәлеметсіз бе, ALINA HANDMADE! ✨`,
+                `Себет арқылы жаңа тапсырыс:`,
+                ``,
+                `👤 Клиент: ${clientName}`,
+                `📞 Телефон: ${clientPhone}`,
+                ``,
+                `🛍️ Таңдалған бұйымдар:`,
+                itemsListText,
+                ``,
+                `📝 Қосымша тілектер: ${clientWishes ? clientWishes : "Жоқ"}`,
+                ``,
+                `💰 Жалпы бағасы: ${formatPrice(totalSum)}`,
+                `💳 Алдын ала төлем (${cartPrepayPercent}%): ${formatPrice(prepayAmount)}`,
+                `💵 Қалған төлем: ${formatPrice(remainingAmount)}`
+            ];
+
+            const encodedMessage = encodeURIComponent(messageLines.join("\n"));
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        }
+
+        // Initialize Page
+        window.addEventListener("DOMContentLoaded", () => {
+            renderProducts("Барлығы");
+            loadCartFromStorage();
+            calculateCustomOrder();
+        });
+    </script>
+</body>
+</html>
